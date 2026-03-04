@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berbagi Qurban</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, rgba(45, 106, 79, 0.4), rgba(27, 67, 50, 0.5)), 
+                  url('berqurban2.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.05) 0%, transparent 70%),
+                  radial-gradient(ellipse at bottom, rgba(45, 106, 79, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.85) 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+      padding: 20px 0;
+      box-shadow: 0 8px 32px rgba(45, 106, 79, 0.1);
+      position: relative;
+      z-index: 10;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45, 106, 79, 0.3), transparent);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.4em;
+      font-weight: 600;
+      color: #2d6a4f;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .btn-login {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      color: #fff;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(135deg, #40916c, #52b788);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(45, 106, 79, 0.4);
+    }
+
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.88) 50%, rgba(248, 250, 248, 0.9) 100%);
+      backdrop-filter: blur(15px);
+      border-radius: 30px;
+      padding: 60px 40px;
+      margin: 40px auto;
+      width: 90%;
+      max-width: 900px;
+      box-shadow: 
+        0 25px 80px rgba(45, 106, 79, 0.1),
+        0 8px 32px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(45, 106, 79, 0.08);
+      flex: 1;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(45, 106, 79, 0.3), rgba(27, 67, 50, 0.3), transparent);
+      border-radius: 30px 30px 0 0;
+    }
+
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(45, 106, 79, 0.2), rgba(27, 67, 50, 0.2), transparent);
+      border-radius: 0 0 30px 30px;
+    }
+
+    .hero-content, .about-content {
+      min-width: 280px;
+      padding: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3em;
+      margin-bottom: 25px;
+      color: #1b4332;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      line-height: 1.2;
+    }
+
+    .hero-content h2 {
+      font-size: 2em;
+      color: #1b4332;
+      margin: 40px 0 15px 0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-content p, .about-content p {
+      font-size: 1.2em;
+      margin-bottom: 25px;
+      color: #2c5235;
+      line-height: 1.7;
+    }
+
+    .button-daftar {
+      display: inline-block;
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      color: #fff;
+      padding: 15px 35px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1em;
+      margin-top: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(27, 67, 50, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .button-daftar:hover {
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(27, 67, 50, 0.4);
+    }
+
+    footer {
+      background: linear-gradient(180deg, rgba(45, 106, 79, 0.9) 0%, rgba(27, 67, 50, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      text-align: center;
+      padding: 25px 0;
+      margin-top: auto;
+      box-shadow: 
+        0 -8px 32px rgba(45, 106, 79, 0.15),
+        0 -2px 16px rgba(0, 0, 0, 0.08);
+      position: relative;
+      z-index: 10;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    }
+
+    footer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    footer p {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      font-size: 1.1em;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.2em;
+      }
+      
+      .hero-content h2 {
+        font-size: 1.6em;
+      }
+      
+      .hero-content p {
+        font-size: 1.1em;
+      }
+      
+      .hero-section {
+        padding: 40px 20px;
+        margin: 20px auto;
+      }
+      
+      .container {
+        width: 95%;
+      }
+      
+      .logo {
+        font-size: 1.2em;
+      }
+      
+      .btn-login {
+        padding: 10px 20px;
+        font-size: 0.9em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 1.8em;
+      }
+      
+      .hero-section {
+        padding: 30px 15px;
+      }
+      
+      .button-daftar {
+        padding: 12px 25px;
+        font-size: 1em;
+      }
+    }
+
+    /* Animation */
+    .hero-section {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    header {
+      animation: slideDown 0.6s ease-out;
+    }
+
+    footer {
+      animation: slideUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .button-daftar {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .button-daftar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .button-daftar:hover::before {
+      left: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="logo.jpg" alt="Logo Berbagi Qurban">
+        <span>Berbagi Qurban</span>
+      </div>
+      <a href="formlogin.html" class="btn-login">Qurban Sekarang</a>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Sempurnakan Iman <br> Dengan Berqurban</h1>
+      <p>Ikuti program Qurban digital kami yang aman, mudah, dan penuh berkah.</p>
+      <h2>Apa itu Berbagi Qurban?</h2>
+      <p>Sebuah program Qurban digital untuk memudahkan Anda dalam menunaikan ibadah Qurban, cukup dari rumah.</p>
+
+      <a href="formlogin.html" class="button-daftar">Daftar Sekarang</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Berbagi Qurban.</p>
+  </footer>
+</body>
+
+</html>
